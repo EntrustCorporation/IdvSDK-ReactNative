@@ -1,3 +1,15 @@
+## 100.15.0
+
+### Changed
+
+- Update Android SDK to 100.20.0
+- Update iOS SDK to 100.21.0
+
+### Fixed
+
+- Fixed callbacks from earlier EntrustIdv instances firing again when the flow is started more than once in the same app session. Only the latest instance now receives callbacks
+- iOS: fixed a crash (JSON Parse error) when the SDK failed to start because there was no view controller to present from, or when a media or analytics callback failed to encode. These now reach onError as an Error with a type, uuid and message, the same as on Android. If an onError payload can't be parsed, it now reaches onError as a GenericException instead of crashing the app
+
 ## 100.14.0
 
 ### Added
